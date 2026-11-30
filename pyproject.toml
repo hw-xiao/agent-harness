@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-harness"
+version = "0.2.0"
+description = "轻量级 Agent 编排框架，支持 ReAct/Plan-and-Solve/Reflexion 多种推理范式，兼容 MCP 协议"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Hongwei Xiao", email = "416650488@qq.com" }
+]
+keywords = ["agent", "llm", "ai", "react", "mcp", "multi-agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/hw-xiao/agent-harness"
+Repository = "https://github.com/hw-xiao/agent-harness.git"
+Issues = "https://github.com/hw-xiao/agent-harness/issues"
+
+[project.dependencies]
+# 核心依赖（轻量）
+python = ">=3.9"
+
+# 可选依赖
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+mcp = ["mcp>=0.1.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "black>=23.0",
+    "isort>=5.12",
+    "mypy>=1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["agent_harness*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.isort]
+profile = "black"
+line_length = 100
